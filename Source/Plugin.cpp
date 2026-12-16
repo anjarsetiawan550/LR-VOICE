@@ -77,7 +77,7 @@ private:
         return s.write(&type, 1) == 1 && s.write(&bytes, 4) == 4 && s.write(d, bytes) == bytes;
     }
     static bool recv(juce::StreamingSocket& s, void* d, int bytes) {
-        return s.waitUntilReady(true, 3000) == 1 && s.read(d, bytes, true) == bytes;
+        return s.waitUntilReady(true, 15000) == 1 && s.read(d, bytes, true) == bytes;
     }
     bool waitReply(juce::StreamingSocket& s, char& ok) {
         while (!threadShouldExit() && !dirty) {
